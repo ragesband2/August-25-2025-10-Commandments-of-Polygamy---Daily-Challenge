@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Commandments of Polygamy - Daily Challenge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.7);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .day-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .day-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .day-number {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            background: #ff6b6b;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            z-index: 1;
+        }
+
+        .day-content {
+            margin-top: 20px;
+        }
+
+        .commandment-title {
+            font-size: 1.3rem;
+            color: #d63384;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .commandment-text {
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .word {
+            cursor: pointer;
+            padding: 2px 4px;
+            border-radius: 3px;
+            transition: background-color 0.2s;
+            position: relative;
+        }
+
+        .word:hover {
+            background-color: #f0f0f0;
+        }
+
+        .heart-decoration {
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+            color: #ff6b6b;
+            font-size: 1.5rem;
+            opacity: 0.7;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>10 Commandments of Polygamy</h1>
+            <p>Daily Challenge: 31 Days of Faithful Relationships</p>
+        </div>
+
+        <div class="days-grid" id="daysContainer"></div>
+
+        <div class="footer">
+            ❤️ Without Broken Hearts • 🚫 Without Third Parties • ✨ Forever Faithful ✨
+        </div>
+    </div>
+
+    <script>
+        // Commandments data (10 original commandments)
+        const commandments = [
+            "Thou shalt love each girlfriend equally and unconditionally",
+            "Thou shalt communicate openly with all partners daily",
+            "Thou shalt respect each partner's feelings and boundaries",
+            "Thou shalt spend quality time with each girlfriend individually",
+            "Thou shalt maintain honesty in all relationships always",
+            "Thou shalt resolve conflicts peacefully without favoritism",
+            "Thou shalt celebrate each partner's achievements sincerely",
+            "Thou shalt support each girlfriend's personal growth actively",
+            "Thou shalt keep promises made to every partner faithfully",
+            "Thou shalt cherish the uniqueness of each relationship deeply"
+        ];
+
+        // Generate 31 days with repeating commandments
+        function generateDays() {
+            const container = document.getElementById('daysContainer');
+            
+            for (let i = 1; i <= 31; i++) {
+                const commandmentIndex = (i - 1) % 10; // Cycle through 10 commandments
+                const dayCard = createDayCard(i, commandments[commandmentIndex]);
+                container.appendChild(dayCard);
+            }
+        }
+
+        // Create individual day card
+        function createDayCard(dayNumber, commandmentText) {
+            const card = document.createElement('div');
+            card.className = 'day-card';
+            
+            card.innerHTML = `
+                <div class="day-number">${dayNumber}</div>
+                <div class="day-content">
+                    <div class="commandment-title">Commandment ${Math.floor((dayNumber - 1) / 3) + 1}:</div>
+                    <div class="commandment-text" id="text-${dayNumber}">${commandmentText}</div>
+                </div>
+                <div class="heart-decoration">❤️</div>
+            `;
+
+            // Make words clickable
+            const textElement = card.querySelector(`#text-${dayNumber}`);
+            const words = commandmentText.split(' ');
+            textElement.innerHTML = words.map(word => 
+                `<span class="word">${word}</span>`
+            ).join(' ');
+
+            return card;
+        }
+
+        // Initialize speech synthesis
+        function initSpeech() {
+            if ('speechSynthesis' in window) {
+                const synth = window.speechSynthesis;
+                
+                // Add click event listeners to all words
+                document.addEventListener('click', (event) => {
+                    if (event.target.classList.contains('word')) {
+                        const utterance = new SpeechSynthesisUtterance(event.target.textContent);
+                        
+                        // Try to get a female voice (common for AI assistants)
+                        const voices = synth.getVoices();
+                        const femaleVoice = voices.find(voice => 
+                            voice.name.includes('Female') || 
+                            voice.name.toLowerCase().includes('female')
+                        ) || voices[0];
+                        
+                        utterance.voice = femaleVoice;
+                        utterance.rate = 0.9;
+                        utterance.pitch = 1.1;
+                        synth.speak(utterance);
+                    }
+                });
+            } else {
+                alert('Sorry, your browser does not support text-to-speech.');
+            }
+        }
+
+        // Initialize everything when DOM loads
+        document.addEventListener('DOMContentLoaded', () => {
+            generateDays();
+            initSpeech();
+        });
+    </script>
+</body>
+</html>
